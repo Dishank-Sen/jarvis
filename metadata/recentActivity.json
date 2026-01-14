@@ -1,0 +1,64 @@
+{
+  "goal": "Organize projects and safely generate commands for navigation + setup",
+  "working_on": [
+    "quicnode",
+    "codeFlow",
+    "codeFlow-backend-tsx",
+    "enrollhub-backend",
+    "enrollhub-frontend",
+    "DSA",
+    "devops"
+  ],
+  "last_actions": [
+    {
+      "when": "2026-01-14T21:45:00+05:30",
+      "category": "coding",
+      "what": "Captured a comma-separated directory list output and converted it into a []string in Go",
+      "where": "/home/dishank",
+      "outcome": "done",
+      "next_step": "Pretty-print prompt JSON using json.MarshalIndent and create an output contract for the LLM",
+      "references": [
+        "strings.Split",
+        "strings.TrimSpace",
+        "json.MarshalIndent"
+      ],
+      "difficulty": 3,
+      "time_spent_min": 25
+    },
+    {
+      "when": "2026-01-14T21:55:00+05:30",
+      "category": "design",
+      "what": "Designed a safe-command JSON prompt format with allow-list + deny-patterns and strict JSON output format",
+      "where": "/home/dishank/projects",
+      "outcome": "partial",
+      "next_step": "Add a strict command validator to reject dangerous commands and command chaining",
+      "references": [
+        "allowed_commands allow-list",
+        "deny_patterns regex list",
+        "no_network, no_sudo"
+      ],
+      "difficulty": 5,
+      "time_spent_min": 30
+    },
+    {
+      "when": "2026-01-14T22:05:00+05:30",
+      "category": "debugging",
+      "what": "Planned a workflow: LLM suggests commands → local validator checks → user executes → feed output back",
+      "where": "/home/dishank/projects",
+      "outcome": "done",
+      "next_step": "Implement ValidateCommand(cmd) in Go and test it on sample outputs",
+      "references": [
+        "exec.Command",
+        "CombinedOutput",
+        "command validation"
+      ],
+      "difficulty": 4,
+      "time_spent_min": 20
+    }
+  ],
+  "context": [
+    "Prefer read-only commands (ls, find, cat, grep, rg) for inspection",
+    "Do not allow sudo, rm, chmod, chown, curl/wget, or network tools",
+    "LLM must return JSON only and include command purpose + expected output"
+  ]
+}
